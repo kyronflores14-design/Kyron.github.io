@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Yes No Clickable</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f0f0f0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+
+    .question-box {
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .question {
+      font-size: 20px;
+      margin-bottom: 20px;
+      color: #333;
+      font-weight: bold;
+    }
+
+    .toggle {
+      display: flex;
+      border: 2px solid #333;
+      border-radius: 30px;
+      overflow: hidden;
+      width: 200px;
+      margin: 0 auto;
+    }
+
+    .toggle input[type="radio"] {
+      display: none;
+    }
+
+    .toggle label {
+      flex: 1;
+      text-align: center;
+      padding: 12px 0;
+      cursor: pointer;
+      background-color: #ccc;
+      color: #333;
+      transition: background 0.3s, color 0.3s;
+      font-weight: bold;
+    }
+
+    .toggle input#yes:checked ~ label[for="yes"],
+    .toggle input#no:checked ~ label[for="no"] {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    .toggle input#no:checked ~ label[for="yes"] {
+      background-color: #ccc;
+      color: #333;
+    }
+
+    .toggle input#yes:checked ~ label[for="no"] {
+      background-color: #ccc;
+      color: #333;
+    }
+
+    .response-message {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #4CAF50;
+      transition: opacity 0.3s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="question-box">
+    <div class="question">
+      MAY PAG-ASA PABA AKO SA SCHOOL MA'AM?
+    </div>
+    <div class="toggle">
+      <input type="radio" id="yes" name="choice">
+      <input type="radio" id="no" name="choice">
+      
+      <label for="yes" onclick="showMessage('YES')">YES</label>
+      <label for="no" onclick="showMessage('NO')">NO</label>
+    </div>
+    <div id="response" class="response-message"></div>
+  </div>
+
+  <script>
+    function showMessage(answer) {
+      const response = document.getElementById('response');
+      if (answer === 'YES') {
+        response.textContent = "Sige ma'am, tulongan mo ako pag nagkita tayo.";
+        response.style.color = '#4CAF50';
+      } else {
+        response.textContent = "Sige ma'am, salamat.";
+        response.style.color = '#e53935';
+      }
+    }
+  </script>
+
+</body>
+</html>
